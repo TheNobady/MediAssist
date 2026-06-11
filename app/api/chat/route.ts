@@ -40,14 +40,23 @@ export async function POST(req: NextRequest) {
     parts: [{ text: m.content }],
   }));
 
-  const response = await ai.models.generateContentStream({
-    model: "gemini-2.0-flash",
-    contents,
-    config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
-      maxOutputTokens: 512,
-    },
-  });
+  let response;
+  try {
+    response = await ai.models.generateContentStream({
+      model: "gemini-2.5-flash",
+      contents,
+      config: {
+        systemInstruction: SYSTEM_INSTRUCTION,
+        maxOutputTokens: 512,
+      },
+    });
+  } catch (err) {
+    console.error("[chat] Gemini API error:", err);
+    return NextResponse.json(
+      { error: "The assistant is temporarily unavailable. Please try again later or email help@mediassist.org." },
+      { status: 502 }
+    );
+  }
 
   const readable = new ReadableStream({
     async start(controller) {
