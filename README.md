@@ -2,6 +2,8 @@
 
 A concept-level healthcare-support web app for an NGO. Built with Next.js (App Router), Tailwind CSS, and the Gemini API.
 
+**Live demo:** [mediassist-sable.vercel.app](https://mediassist-sable.vercel.app)
+
 ## Features
 
 - **Registration form** — sign up as a volunteer or for patient-support services, with client-side validation and a clear success state.
